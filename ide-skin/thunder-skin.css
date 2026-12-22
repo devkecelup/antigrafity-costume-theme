@@ -1,0 +1,785 @@
+/* ============================================================================
+ * Thunder Theme (Zenitsu) — dark obsidian + golden lightning UI Skin
+ * for Antigravity IDE. Stitch design tokens:
+ *   surface #15130E | surface-low #1E1B16 | surface-container #221F1A
+ *   surface-high #2C2A24 | surface-highest #37342F | lowest #100E09
+ *   outline-variant #4E4635 | outline #9A907B
+ *   primary #FFE9B7 | primary-container #F7C948 | on-primary-container #6D5400
+ *   secondary #F6BE40 | secondary-container #BD8B00 | on-secondary #3B2900
+ *   star-gold #FFD670 | spark-orange #FF8D3E
+ *   on-surface #E8E2D9 | on-surface-variant #D1C5AE
+ * ========================================================================== */
+
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./thunder-fonts/mona-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./thunder-fonts/commissioner.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Reddit Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./thunder-fonts/reddit-mono.woff2") format("woff2");
+}
+
+:root {
+  --th-bg: #15130E;
+  --th-surface-lowest: #100E09;
+  --th-surface-low: #1E1B16;
+  --th-surface: #221F1A;
+  --th-surface-high: #2C2A24;
+  --th-surface-highest: #37342F;
+  --th-outline: #4E4635;
+  --th-outline-strong: #9A907B;
+  --th-fg: #E8E2D9;
+  --th-fg-muted: #D1C5AE;
+  --th-fg-dim: #9A907B;
+  --th-primary: #FFE9B7;
+  --th-on-primary: #3E2E00;
+  --th-primary-container: #F7C948;
+  --th-on-primary-container: #6D5400;
+  --th-secondary: #F6BE40;
+  --th-secondary-container: #BD8B00;
+  --th-on-secondary-container: #3B2900;
+  --th-star-gold: #FFD670;
+  --th-orange: #FF8D3E;
+  --th-font: "Commissioner", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --th-headline: "Mona Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --th-mono: "Reddit Mono", "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  --th-hero: url("./thunder-hero.webp");
+}
+
+/* ============================================================================
+ * 1. WORKBENCH BASE
+ * ========================================================================== */
+.monaco-workbench {
+  background-color: var(--th-bg) !important;
+  color: var(--th-fg) !important;
+}
+.monaco-workbench .monaco-editor,
+.monaco-workbench .monaco-editor-background,
+.monaco-workbench .monaco-editor .margin {
+  background-color: var(--th-bg) !important;
+}
+.monaco-workbench .monaco-editor .current-line ~ .line-numbers {
+  color: var(--th-primary) !important;
+}
+
+/* ============================================================================
+ * 2. TITLE BAR (surface-container #221F1A + hairline #4E4635)
+ * ========================================================================== */
+.monaco-workbench .part.titlebar {
+  background-color: var(--th-surface) !important;
+  border-bottom: 1px solid var(--th-outline) !important;
+  color: var(--th-fg) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .part.titlebar .titlebar-container {
+  border-bottom: none !important;
+}
+
+/* Brand tile: 24x24 golden rounded square with dark A mark */
+.monaco-workbench .part.titlebar .window-appicon {
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  margin: 5px 6px 5px 12px !important;
+  border-radius: 4px !important;
+  background-color: var(--th-primary-container) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236D5400'%3E%3Cpath d='M12 3L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 14px 14px !important;
+  box-sizing: border-box !important;
+}
+
+.monaco-workbench .part.titlebar .menubar-menu-button {
+  border-radius: 4px !important;
+}
+.monaco-workbench .part.titlebar .menubar-menu-title {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--th-fg) !important;
+  padding: 0 8px !important;
+  border-radius: 4px !important;
+  transition: background-color 120ms ease-out !important;
+}
+.monaco-workbench .part.titlebar .menubar-menu-button:hover .menubar-menu-title,
+.monaco-workbench .part.titlebar .menubar-menu-button.open .menubar-menu-title {
+  background-color: var(--th-surface-high) !important;
+}
+.monaco-workbench .part.titlebar .window-title {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px !important;
+  color: var(--th-fg-muted) !important;
+}
+
+/* Right layout toolbar: rounded icon buttons, checked pill = secondary-container */
+.monaco-workbench .part.titlebar .titlebar-right .action-toolbar-container .action-label {
+  border-radius: 4px !important;
+  color: var(--th-fg-muted) !important;
+  transition: background-color 120ms ease-out, color 120ms ease-out !important;
+}
+.monaco-workbench .part.titlebar .titlebar-right .action-toolbar-container .action-label:hover {
+  background-color: var(--th-surface-high) !important;
+  color: var(--th-fg) !important;
+}
+.monaco-workbench .part.titlebar .titlebar-right .action-toolbar-container .action-label.checked {
+  background-color: var(--th-secondary-container) !important;
+  color: var(--th-on-secondary-container) !important;
+}
+
+/* ============================================================================
+ * 3. ACTIVITY BAR (rounded buttons, active pill #BD8B00 with dark icon)
+ * ========================================================================== */
+.monaco-workbench .part.activitybar {
+  background-color: var(--th-surface-low) !important;
+  border-right: 1px solid var(--th-outline) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .part.activitybar .activitybar .actions-container,
+.monaco-workbench .part.activitybar .composite-bar .actions-container {
+  align-items: center !important;
+}
+.monaco-workbench .part.activitybar .action-item {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 2px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+.monaco-workbench .part.activitybar .action-item .action-label {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 19px !important;
+  line-height: 38px !important;
+  border-radius: 6px !important;
+  color: var(--th-fg-muted) !important;
+  background-color: transparent !important;
+  transition: background-color 120ms ease-out, color 120ms ease-out !important;
+  z-index: 1 !important;
+}
+.monaco-workbench .part.activitybar .action-item .active-item-indicator {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 6px !important;
+  background-color: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+.monaco-workbench .part.activitybar .action-item:hover .action-label {
+  background-color: var(--th-surface) !important;
+  color: var(--th-fg) !important;
+}
+.monaco-workbench .part.activitybar .action-item.checked .active-item-indicator {
+  background-color: var(--th-secondary-container) !important;
+}
+.monaco-workbench .part.activitybar .action-item.checked .action-label,
+.monaco-workbench .part.activitybar .action-item.checked:hover .action-label {
+  background-color: transparent !important;
+  color: var(--th-on-secondary-container) !important;
+}
+/* Welcome state: no view is active, still show the first pill like the mockup */
+.monaco-workbench .part.activitybar .composite-bar .actions-container:not(:has(.action-item.checked)) > .action-item:first-child .active-item-indicator {
+  background-color: var(--th-secondary-container) !important;
+}
+.monaco-workbench .part.activitybar .composite-bar .actions-container:not(:has(.action-item.checked)) > .action-item:first-child .action-label {
+  color: var(--th-on-secondary-container) !important;
+}
+.monaco-workbench .part.activitybar .action-item .badge .badge-content {
+  background-color: var(--th-primary-container) !important;
+  color: var(--th-on-primary-container) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 2px var(--th-surface-low) !important;
+}
+
+/* ============================================================================
+ * 4. SIDEBARS / AUX PANE / EDITOR SURFACES / STATUS BAR
+ * ========================================================================== */
+.monaco-workbench .part.sidebar {
+  background-color: var(--th-surface-low) !important;
+  border-right: 1px solid var(--th-outline) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .part.auxiliarybar {
+  background-color: var(--th-surface-low) !important;
+  border-left: 1px solid var(--th-outline) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .part.editor {
+  background-color: var(--th-bg) !important;
+}
+.monaco-workbench .editor-group-container {
+  background-color: var(--th-bg) !important;
+}
+.monaco-workbench .part.statusbar {
+  background-color: var(--th-secondary-container) !important;
+  color: var(--th-on-secondary-container) !important;
+  border-top: 1px solid var(--th-outline) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .part.statusbar .statusbar-item,
+.monaco-workbench .part.statusbar .statusbar-item a,
+.monaco-workbench .part.statusbar .statusbar-item-label {
+  color: var(--th-on-secondary-container) !important;
+}
+.monaco-workbench .part.statusbar .statusbar-item-label {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.monaco-workbench .part.statusbar #thunder-status-theme .statusbar-item-label {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1px !important;
+}
+.monaco-workbench .part.statusbar #thunder-status-theme .codicon {
+  font-size: 12px !important;
+  margin-right: 4px !important;
+  color: var(--th-on-secondary-container) !important;
+}
+
+/* Tabs: Zenitsu thunder artwork strip behind the tabs (image at 50% over
+ * surface-container with a left-to-right dark scrim), active tab melts into
+ * the obsidian canvas with a golden top line, inactive tabs stay ~90% opaque. */
+.monaco-workbench .tabs-and-actions-container {
+  background-color: var(--th-surface) !important;
+  border-bottom: 1px solid var(--th-outline) !important;
+}
+.monaco-workbench .tabs-and-actions-container:not(.empty) {
+  background-image:
+    linear-gradient(to right, rgba(34, 31, 26, 0.85) 0%, rgba(34, 31, 26, 0.6) 50%, rgba(34, 31, 26, 0.4) 100%),
+    linear-gradient(rgba(34, 31, 26, 0.5), rgba(34, 31, 26, 0.5)),
+    var(--th-hero) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-size: 100% 100%, 100% 100%, cover !important;
+  background-position: 0 0, 0 0, 50% 20% !important;
+}
+.monaco-workbench .tab {
+  border-radius: 0 !important;
+  font-family: var(--th-font) !important;
+}
+.monaco-workbench .tabs-and-actions-container .tab:not(.active) {
+  background-color: rgba(34, 31, 26, 0.88) !important;
+}
+.monaco-workbench .tabs-and-actions-container .tab:not(.active):hover {
+  background-color: rgba(44, 42, 36, 0.92) !important;
+}
+.monaco-workbench .tab.active {
+  box-shadow: inset 0 2px 0 0 var(--th-primary-container) !important;
+}
+.monaco-workbench .tab.active .tab-label a {
+  font-weight: 500 !important;
+  color: var(--th-fg) !important;
+}
+.monaco-workbench .breadcrumbs-control {
+  font-family: var(--th-font) !important;
+}
+
+/* Sash hover feedback */
+.monaco-workbench .monaco-sash.vertical:hover:before,
+.monaco-workbench .monaco-sash.vertical.active:before {
+  background-color: var(--th-primary-container) !important;
+}
+
+/* ============================================================================
+ * 5. WELCOME / EMPTY EDITOR — THUNDER HERO + CENTERED STACK
+ * ========================================================================== */
+.monaco-workbench .editor-group-container.empty.active {
+  position: relative !important;
+  overflow: hidden !important;
+}
+/* Integrated Zenitsu thunder hero banner inside the editor column only (not
+ * behind the sidebars/chat), fading into the #15130E obsidian canvas. */
+.monaco-workbench .editor-group-container.empty.active::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 208px !important;
+  background-image: var(--th-hero) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: 50% 20% !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 74%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0, 0, 0, 0.55) 74%, transparent 100%) !important;
+}
+
+/* Outer welcome container (centered 448px column, scrolls on short windows) */
+.monaco-workbench .editor-group-container.empty > .antigravity-welcome-container {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 24px !important;
+  width: 448px !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  padding: 168px 24px 24px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  font-family: var(--th-font) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+.monaco-workbench .editor-group-container.empty > .antigravity-welcome-container::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Brand header: obsidian circular badge with golden A, overlapping the hero fade */
+.monaco-workbench .antigravity-welcome-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+.monaco-workbench .antigravity-welcome-header .jetski-logo {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 999px !important;
+  background-color: var(--th-surface-lowest) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFE9B7'%3E%3Cpath d='M12 3L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 24px 24px !important;
+  border: 1px solid var(--th-outline) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .antigravity-welcome-header-title {
+  display: block !important;
+  font-family: var(--th-headline) !important;
+  font-size: 24px !important;
+  line-height: 32px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.2px !important;
+  color: var(--th-fg) !important;
+}
+
+/* Inner stack */
+.monaco-workbench .antigravity-welcome-header + .antigravity-welcome-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 24px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Primary + secondary actions */
+.monaco-workbench .antigravity-welcome-buttons-container,
+.monaco-workbench .antigravity-welcome-buttons {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.monaco-workbench .antigravity-welcome-buttons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.monaco-workbench .antigravity-welcome-buttons .monaco-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+  font-family: var(--th-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 18px !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out !important;
+}
+.monaco-workbench .antigravity-welcome-buttons .monaco-button.primary {
+  background-color: var(--th-primary-container) !important;
+  border: 1px solid var(--th-primary-container) !important;
+  color: var(--th-on-primary-container) !important;
+}
+.monaco-workbench .antigravity-welcome-buttons .monaco-button.primary:hover {
+  background-color: var(--th-primary) !important;
+  border-color: var(--th-primary) !important;
+  color: var(--th-on-primary) !important;
+}
+.monaco-workbench .antigravity-welcome-buttons .monaco-button:not(.primary) {
+  background-color: var(--th-surface) !important;
+  border: 1px solid var(--th-outline) !important;
+  color: var(--th-fg) !important;
+}
+.monaco-workbench .antigravity-welcome-buttons .monaco-button:not(.primary):hover {
+  background-color: var(--th-surface-high) !important;
+}
+.monaco-workbench .antigravity-welcome-action-button-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+.monaco-workbench .antigravity-welcome-action-button-icon > div {
+  width: 18px !important;
+  height: 18px !important;
+}
+.monaco-workbench .antigravity-welcome-action-button-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+.monaco-workbench .antigravity-welcome-action-button-text {
+  line-height: 18px !important;
+}
+
+/* Section headings */
+.monaco-workbench .antigravity-welcome-recent-workspaces-headline,
+.monaco-workbench .extension-section-headline {
+  font-family: var(--th-headline) !important;
+  font-size: 15px !important;
+  line-height: 22px !important;
+  font-weight: 600 !important;
+  color: var(--th-fg) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Workspaces */
+.monaco-workbench .antigravity-welcome-recent-workspaces-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.monaco-workbench .antigravity-welcome-recent-workspaces {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.monaco-workbench .antigravity-welcome-workspace-item {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  height: auto !important;
+  padding: 8px 12px !important;
+  box-sizing: border-box !important;
+  background-color: var(--th-surface-low) !important;
+  border: 1px solid var(--th-outline) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out !important;
+}
+.monaco-workbench .antigravity-welcome-workspace-item:hover {
+  background-color: var(--th-surface) !important;
+  border-color: var(--th-primary) !important;
+}
+.monaco-workbench .antigravity-welcome-workspace-name-container {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.monaco-workbench .antigravity-welcome-workspace-name {
+  font-family: var(--th-font) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  color: var(--th-fg) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.monaco-workbench .antigravity-welcome-workspace-path {
+  font-family: var(--th-mono) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  color: var(--th-fg-muted) !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.monaco-workbench .antigravity-welcome-more {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 6px 0 0 0 !important;
+  padding: 0 !important;
+}
+.monaco-workbench .antigravity-welcome-more .button-link {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  color: var(--th-primary) !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 4px 12px !important;
+  cursor: pointer !important;
+}
+.monaco-workbench .antigravity-welcome-more .button-link:hover {
+  background-color: var(--th-surface) !important;
+  color: var(--th-primary-container) !important;
+  opacity: 1 !important;
+}
+
+/* Google Extensions */
+.monaco-workbench .extension-section-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.monaco-workbench .extension-recommendation-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  height: auto !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  background-color: var(--th-surface-low) !important;
+  border: 1px solid var(--th-outline) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.monaco-workbench .extension-recommendation-icon.google-data-cloud-icon {
+  position: relative !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  background-color: var(--th-secondary-container) !important;
+  background-image: none !important;
+  overflow: hidden !important;
+}
+.monaco-workbench .extension-recommendation-icon.google-data-cloud-icon::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: var(--th-on-secondary-container) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/%3E%3C/svg%3E") !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 18px 18px !important;
+  mask-size: 18px 18px !important;
+}
+.monaco-workbench .extension-recommendation-content {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.monaco-workbench .extension-recommendation-title {
+  font-family: var(--th-font) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  color: var(--th-fg) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.monaco-workbench .extension-recommendation-description {
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  color: var(--th-fg-muted) !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.monaco-workbench .extension-recommendation-cta {
+  flex: 0 0 auto !important;
+  font-family: var(--th-font) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+  color: var(--th-fg) !important;
+  background-color: var(--th-surface-lowest) !important;
+  border: 1px solid var(--th-outline) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 120ms ease-out !important;
+}
+.monaco-workbench .extension-recommendation-cta:hover {
+  background-color: var(--th-surface-high) !important;
+}
+
+/* ============================================================================
+ * 6. PIXEL LIGHTNING ACCESSORIES
+ * ========================================================================== */
+/* Explorer / folder tree: pixel-art lightning bolts resting on the Outline
+ * divider — small 26x14 bolt at the left edge, larger 40x32 bolt + sparks at
+ * the right edge. Drawn on the Outline split-view wrapper so the tree layout
+ * and panes stay untouched. */
+.monaco-workbench .part.sidebar .monaco-pane-view .split-view-view:has(> .pane > .pane-header[aria-label="Outline Section"])::before {
+  content: "" !important;
+  position: absolute !important;
+  right: 8px !important;
+  bottom: 100% !important;
+  width: 40px !important;
+  height: 32px !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'40'%20height%3D'32'%20viewBox%3D'0%200%2020%2016'%20fill%3D'none'%20shape-rendering%3D'crispEdges'%3E%3Crect%20x%3D'10'%20y%3D'1'%20width%3D'4'%20height%3D'2'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'8'%20y%3D'3'%20width%3D'4'%20height%3D'2'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'4'%20height%3D'2'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'4'%20y%3D'7'%20width%3D'10'%20height%3D'2'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'9'%20y%3D'9'%20width%3D'4'%20height%3D'2'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'7'%20y%3D'11'%20width%3D'4'%20height%3D'2'%20fill%3D'%23F6BE40'%2F%3E%3Crect%20x%3D'5'%20y%3D'13'%20width%3D'3'%20height%3D'2'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'2'%20y%3D'4'%20width%3D'1'%20height%3D'1'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'15'%20y%3D'4'%20width%3D'2'%20height%3D'1'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'16'%20y%3D'10'%20width%3D'2'%20height%3D'1'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'2'%20y%3D'12'%20width%3D'1'%20height%3D'1'%20fill%3D'%23BD8B00'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+.monaco-workbench .part.sidebar .monaco-pane-view .split-view-view:has(> .pane > .pane-header[aria-label="Outline Section"])::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 8px !important;
+  bottom: 100% !important;
+  width: 26px !important;
+  height: 14px !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'26'%20height%3D'14'%20viewBox%3D'0%200%2013%207'%20fill%3D'none'%20shape-rendering%3D'crispEdges'%3E%3Crect%20x%3D'4'%20y%3D'1'%20width%3D'2'%20height%3D'2'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'2'%20y%3D'3'%20width%3D'3'%20height%3D'2'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'4'%20y%3D'5'%20width%3D'2'%20height%3D'2'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'8'%20y%3D'3'%20width%3D'1'%20height%3D'1'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'10'%20y%3D'5'%20width%3D'1'%20height%3D'1'%20fill%3D'%23BD8B00'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+/* Chat (right Agent pane): 64x36 pixel-art lightning bolt + sparks anchored
+ * to the top-right corner of the composer card. The chat UI runs inside a
+ * cross-origin webview, so the accent is overlaid by the workbench above the
+ * iframe at the composer card's offset from the pane's bottom/right edges. */
+.monaco-workbench .part.auxiliarybar {
+  position: relative !important;
+}
+.monaco-workbench .part.auxiliarybar::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 29px !important;
+  bottom: 89px !important;
+  width: 64px !important;
+  height: 36px !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'36'%20viewBox%3D'0%200%2064%2036'%20fill%3D'none'%20shape-rendering%3D'crispEdges'%3E%3Crect%20x%3D'44'%20y%3D'0'%20width%3D'8'%20height%3D'4'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'40'%20y%3D'4'%20width%3D'8'%20height%3D'4'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'36'%20y%3D'8'%20width%3D'8'%20height%3D'4'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'32'%20y%3D'12'%20width%3D'16'%20height%3D'4'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'40'%20y%3D'16'%20width%3D'8'%20height%3D'4'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'36'%20y%3D'20'%20width%3D'8'%20height%3D'4'%20fill%3D'%23F6BE40'%2F%3E%3Crect%20x%3D'32'%20y%3D'24'%20width%3D'4'%20height%3D'4'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'20'%20y%3D'8'%20width%3D'4'%20height%3D'4'%20fill%3D'%23FFD670'%2F%3E%3Crect%20x%3D'24'%20y%3D'16'%20width%3D'4'%20height%3D'4'%20fill%3D'%23F7C948'%2F%3E%3Crect%20x%3D'52'%20y%3D'8'%20width%3D'4'%20height%3D'4'%20fill%3D'%23FFE9B7'%2F%3E%3Crect%20x%3D'56'%20y%3D'16'%20width%3D'4'%20height%3D'4'%20fill%3D'%23FF8D3E'%2F%3E%3Crect%20x%3D'12'%20y%3D'14'%20width%3D'4'%20height%3D'4'%20fill%3D'%23BD8B00'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+  z-index: 100 !important;
+}
+
+/* ============================================================================
+ * 7. SMALL POLISH
+ * ========================================================================== */
+.monaco-workbench .monaco-button {
+  font-family: var(--th-font) !important;
+}
+.monaco-workbench .monaco-list-row .monaco-icon-label-container .label-name {
+  font-family: var(--th-font) !important;
+}
+/* Section headers (Outline / Timeline / etc.) are uppercase; the Explorer root
+ * folder header keeps its normal casing like the mockup. */
+.monaco-workbench .pane-header .title:not([aria-label^="Explorer Section"]) {
+  font-family: var(--th-font) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  color: var(--th-primary) !important;
+  text-transform: uppercase !important;
+}
+.monaco-workbench .part.sidebar .composite.title .title-label h2,
+.monaco-workbench .part.auxiliarybar .composite.title .title-label h2 {
+  color: var(--th-primary) !important;
+  font-family: var(--th-font) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+}
+.monaco-workbench .part.panel .composite.title .title-label h2 {
+  font-family: var(--th-font) !important;
+}
+/* Panel tabs (PROBLEMS / OUTPUT / DEBUG CONSOLE / TERMINAL / PORTS):
+ * uppercase labels with a golden underline on the active tab. */
+.monaco-workbench .part.panel .composite.title .composite-bar .action-item .action-label:not(.codicon) {
+  font-family: var(--th-font) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  color: var(--th-outline-strong) !important;
+}
+.monaco-workbench .part.panel .composite.title .composite-bar .action-item.checked .action-label:not(.codicon) {
+  color: var(--th-fg) !important;
+  border-bottom: 2px solid var(--th-primary-container) !important;
+  box-sizing: border-box !important;
+}
+.monaco-workbench .terminal .xterm-rows {
+  font-family: var(--th-mono), "Cascadia Mono", Consolas, monospace;
+}

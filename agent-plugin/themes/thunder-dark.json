@@ -1,0 +1,41 @@
+{
+  "id": "thunder-dark",
+  "label": "Thunder Theme",
+  "mode": "dark",
+  "seeds": {
+    "background": "#15130E",
+    "foreground": "#E8E2D9",
+    "primary": "#F7C948",
+    "primaryForeground": "#3E2E00",
+    "codeForeground": "#FFE9B7",
+    "sidebar": "#1E1B16",
+    "card": "#221F1A",
+    "homeGlow": "#F7C94833",
+    "border": "#4E4635",
+    "cardBorder": "#4E4635",
+    "link": "#FFE9B7",
+    "success": "#B5CE8A",
+    "warning": "#F7C948",
+    "error": "#FFB4AB"
+  },
+  "syntax": {
+    "comment": "#D1C5AE",
+    "punctuation": "#E8E2D9",
+    "property": "#FFE9B7",
+    "deleted": "#FFB4AB",
+    "inserted": "#B5CE8A",
+    "tag": "#F6BE40",
+    "constant": "#FFD670",
+    "number": "#FFD670",
+    "string": "#FFE6D8",
+    "attrName": "#FFE6D8",
+    "builtin": "#D9B8E8",
+    "operator": "#D1C5AE",
+    "variable": "#E8E2D9",
+    "attrValue": "#FFE6D8",
+    "keyword": "#F6BE40",
+    "function": "#F7C948",
+    "className": "#D9B8E8",
+    "regex": "#FF8D3E"
+  }
+}

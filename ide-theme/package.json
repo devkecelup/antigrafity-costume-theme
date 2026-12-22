@@ -1,0 +1,36 @@
+{
+  "name": "thunder-black-gold-theme",
+  "displayName": "Thunder Theme",
+  "description": "Dark theme obsidian + aksen emas petir ala Zenitsu/Thunder: kanvas #15130E, surface #1E1B16, aksen #F7C948 / #FFE9B7.",
+  "version": "1.0.0",
+  "publisher": "kuroki",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devkecelup/antigrafity-costume-theme"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "black",
+    "gold",
+    "thunder",
+    "zenitsu",
+    "antigravity"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Thunder Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/thunder-black-gold-theme.json"
+      }
+    ]
+  }
+}
